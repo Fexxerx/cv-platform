@@ -34,12 +34,21 @@ class IntegrantesSeeder extends Seeder
         });
     }
 
+    /**
+     * Contraseña inicial: usa la variable de entorno si existe (por ejemplo en
+     * el servidor público) y si no, la contraseña de prueba documentada en el README.
+     */
+    private function clave(string $variable, string $porDefecto): string
+    {
+        return getenv($variable) ?: $porDefecto;
+    }
+
     private function integrantes(): array
     {
         return [
             [
                 'email' => 'mickechny@cvteam.test',
-                'password' => 'Mickechny2026!',
+                'password' => $this->clave('SEED_PASSWORD_MICKECHNY', 'Mickechny2026!'),
                 'perfil' => [
                     'nombre_completo' => 'Mickechny Charles',
                     'titulo' => 'Desarrollador Back-End',
@@ -72,7 +81,7 @@ class IntegrantesSeeder extends Seeder
             ],
             [
                 'email' => 'felipe@cvteam.test',
-                'password' => 'Felipe2026!',
+                'password' => $this->clave('SEED_PASSWORD_FELIPE', 'Felipe2026!'),
                 'perfil' => [
                     'nombre_completo' => 'Felipe Gonzalez',
                     'titulo' => 'Desarrollador Full Stack',

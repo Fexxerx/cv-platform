@@ -33,4 +33,9 @@ php artisan route:cache
 
 chown -R www-data:www-data storage bootstrap/cache .env
 
+# 5) Puerto de Apache: 80 por defecto; plataformas como Railway definen $PORT.
+APP_PORT_INTERNO="${PORT:-80}"
+sed -ri "s/^Listen [0-9]+/Listen ${APP_PORT_INTERNO}/" /etc/apache2/ports.conf
+sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${APP_PORT_INTERNO}>/" /etc/apache2/sites-available/000-default.conf
+
 exec "$@"

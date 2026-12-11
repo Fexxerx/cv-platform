@@ -18,6 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // No hay ruta "login" de Blade: los invitados en /api reciben 401 JSON
         // (ver render de AuthenticationException) en vez de una redirección.
+        // Confía en el proxy de la plataforma de hosting (HTTPS e IP real del visitante).
+        $middleware->trustProxies(at: '*');
+
         $middleware->redirectGuestsTo(fn (Request $request) => $request->is('api/*') ? null : '/login.html');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
