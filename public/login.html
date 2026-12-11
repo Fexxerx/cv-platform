@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión — CV Team Portfolio</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header"><nav class="nav" id="nav" aria-label="Principal"></nav></header>
+  <main class="auth-wrap">
+    <div class="card auth-card">
+      <h1>Iniciar sesión</h1>
+      <p class="hint">Accede para administrar tu currículum.</p>
+      <div id="alerta"></div>
+      <form class="form" id="form-login" novalidate>
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Ingresar</button>
+      </form>
+    </div>
+  </main>
+  <footer class="footer"><div class="container">Proyecto Final · Programación Web · 2026</div></footer>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

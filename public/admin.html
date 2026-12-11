@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi panel — CV Team Portfolio</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header"><nav class="nav" id="nav" aria-label="Principal"></nav></header>
+  <main class="container">
+    <div class="admin">
+      <div class="tabs" role="tablist" id="tabs" aria-label="Secciones del currículum"></div>
+      <section class="card" id="panel" role="tabpanel" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <dialog id="modal" aria-labelledby="modal-titulo">
+    <form class="modal__body form" id="modal-form" novalidate>
+      <h2 id="modal-titulo"></h2>
+      <div class="form-grid" id="modal-campos"></div>
+      <div class="modal__foot">
+        <button class="btn btn--ghost" type="button" id="modal-cancelar">Cancelar</button>
+        <button class="btn btn--primary" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+  <footer class="footer"><div class="container">Proyecto Final · Programación Web · 2026</div></footer>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
