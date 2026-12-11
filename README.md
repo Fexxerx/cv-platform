@@ -207,6 +207,21 @@ Inicia sesión, espera más de 60 segundos y vuelve a llamar a `/api/me`: la res
 
 Inicia sesión en `/login.html`. En las DevTools, en **Application → Local Storage**, verás `cv_token`. En **Network**, cada petición protegida lleva la cabecera `Authorization: Bearer …`.
 
+## Publicación en internet (Google Compute Engine)
+
+El sitio público corre en una VM Linux con la misma configuración Docker, más:
+
+- `compose.prod.yaml`: agrega **Caddy** (HTTPS automático con Let's Encrypt), deja MySQL sin exponer a internet y ajusta MySQL para 1 GB de RAM.
+- `scripts/servidor-setup.sh`: instala Docker, crea swap, clona el repositorio y genera un `.env` del servidor con claves y **contraseñas distintas a las de prueba**. Luego levanta todo.
+
+En la VM:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Fexxerx/cv-platform/main/scripts/servidor-setup.sh | bash
+```
+
+Volver a ejecutar el script actualiza el código desde GitHub y reconstruye sin borrar datos. Las credenciales del servidor público no se publican: están en `~/cv-platform/.env` dentro de la VM.
+
 ## Declaración de uso de Inteligencia Artificial
 
 Usamos **Claude (Anthropic), a través de Claude Code**, como apoyo para:

@@ -1,0 +1,35 @@
+# Configuración de PRODUCCIÓN (servidor público). Se combina con compose.yaml:
+#   docker compose -f compose.yaml -f compose.prod.yaml up -d --build
+# Las variables (${...}) se leen del archivo .env del servidor, que NO se sube a GitHub
+# (lo crea scripts/servidor-setup.sh).
+services:
+  app:
+    ports: !reset []          # la app ya no se publica directo: entra por Caddy
+    environment:
+      APP_URL: https://${DOMAIN}
+      APP_KEY: ${APP_KEY}
+      JWT_SECRET: ${JWT_SECRET}
+      SEED_PASSWORD_MICKECHNY: ${SEED_PASSWORD_MICKECHNY}
+      SEED_PASSWORD_FELIPE: ${SEED_PASSWORD_FELIPE}
+
+  db:
+    ports: !reset []          # MySQL NO se expone a internet
+    # Ajustes para un servidor pequeño (1 GB de RAM).
+    command: --innodb-buffer-pool-size=64M --performance-schema=OFF --max-connections=30
+
+  # Proxy inverso con HTTPS automático (certificado de Let's Encrypt).
+  caddy:
+    image: caddy:2
+    container_name: cv-caddy
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN} --to app:80
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+    depends_on:
+      - app
+
+volumes:
+  caddy_data:
